@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Beach Tennis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏖️ Quiz de Beach Tennis</h1>
+    <p>Responda às perguntas e descubra seu conhecimento!</p>
+
+    <form id="quiz">
+
+        <div class="pergunta">
+            <h3>1. Quantos jogadores formam uma dupla no Beach Tennis?</h3>
+            <label><input type="radio" name="q1" value="a"> 1</label>
+            <label><input type="radio" name="q1" value="b"> 2</label>
+            <label><input type="radio" name="q1" value="c"> 4</label>
+        </div>
+
+        <div class="pergunta">
+            <h3>2. A bola pode tocar o chão durante a troca de bolas?</h3>
+            <label><input type="radio" name="q2" value="a"> Sim</label>
+            <label><input type="radio" name="q2" value="b"> Não</label>
+        </div>
+
+        <div class="pergunta">
+            <h3>3. Em qual superfície o Beach Tennis é praticado?</h3>
+            <label><input type="radio" name="q3" value="a"> Grama</label>
+            <label><input type="radio" name="q3" value="b"> Areia</label>
+            <label><input type="radio" name="q3" value="c"> Concreto</label>
+        </div>
+
+        <div class="pergunta">
+            <h3>4. Qual equipamento é usado para rebater a bola?</h3>
+            <label><input type="radio" name="q4" value="a"> Raquete sem cordas</label>
+            <label><input type="radio" name="q4" value="b"> Taco</label>
+            <label><input type="radio" name="q4" value="c"> Bastão</label>
+        </div>
+
+        <div class="pergunta">
+            <h3>5. Qual destes esportes influenciou o Beach Tennis?</h3>
+            <label><input type="radio" name="q5" value="a"> Tênis</label>
+            <label><input type="radio" name="q5" value="b"> Futebol</label>
+            <label><input type="radio" name="q5" value="c"> Basquete</label>
+        </div>
+
+        <button type="button" onclick="corrigirQuiz()">Ver Resultado</button>
+
+    </form>
+
+    <h2 id="resultado"></h2>
+</div>
+
+<script>
+function corrigirQuiz() {
+
+    let respostas = {
+        q1: "b",
+        q2: "b",
+        q3: "b",
+        q4: "a",
+        q5: "a"
+    };
+
+    let pontos = 0;
+
+    for (let pergunta in respostas) {
+        let resposta = document.querySelector('input[name="' + pergunta + '"]:checked');
+
+        if (resposta && resposta.value === respostas[pergunta]) {
+            pontos++;
+        }
+    }
+
+    document.getElementById("resultado").innerHTML =
+        "Você acertou <strong>" + pontos + "</strong> de 5 perguntas!";
+}
+</script>
+
+</body>
+</html>
